@@ -89,12 +89,33 @@
   .addr .maps a{padding:10px 16px;border-radius:10px;background:var(--bg);border:1px solid var(--line);font-weight:700;font-size:14px}
   .addr .maps a:hover{border-color:var(--navy)}
 
+
+  .ask{background:var(--yellow-l)}
+  .ask-box{display:grid;grid-template-columns:1fr 1.4fr;gap:30px;align-items:start}
+  .ask-side p{color:var(--muted);margin-bottom:14px}
+  .ask-side .hl{background:#fff;border-radius:14px;padding:18px;border:1px solid #f2dc7a}
+  .ask-side .hl b{display:block;font-size:22px;color:var(--navy-d)}
+  form{background:#fff;border-radius:18px;padding:26px;border:1px solid var(--line);display:grid;gap:14px;grid-template-columns:1fr 1fr}
+  form .full{grid-column:1/-1}
+  label{display:block;font-weight:700;font-size:14px;margin-bottom:5px}
+  input,select,textarea{width:100%;font:inherit;font-size:16px;padding:12px 14px;border:1.5px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}
+  input:focus,select:focus,textarea:focus{outline:3px solid var(--yellow);border-color:var(--navy)}
+  textarea{min-height:110px;resize:vertical}
+  .acts{display:flex;flex-wrap:wrap;gap:10px}
+  .acts button{border:0;cursor:pointer;font:inherit;font-weight:800;font-size:16px;padding:14px 20px;border-radius:12px;min-height:48px}
+  .b-sms{background:var(--orange);color:#fff}
+  .b-copy{background:var(--navy);color:#fff}
+  .msg{font-size:14px;font-weight:700;color:var(--navy-d);min-height:1.4em}
+  .err{color:var(--red)}
+
   footer{background:#11163d;color:#9aa1c7;font-size:13px;padding:24px 0;text-align:center}
 
   .callbar{display:none}
   @media (max-width:760px){
     .nav-links{display:none}
     .ru-banner{grid-template-columns:1fr}
+    .ask-box{grid-template-columns:1fr}
+    form{grid-template-columns:1fr;padding:20px}
     .hero::after{width:260px;height:120px;top:auto;bottom:10px;opacity:.35}
     section{padding:56px 0}
     .callbar{display:flex;position:fixed;bottom:0;left:0;right:0;z-index:20;box-shadow:0 -4px 16px rgba(0,0,0,.15)}
@@ -116,6 +137,7 @@
       <a href="#service"><span data-ko>서비스</span><span data-ru>Услуги</span></a>
       <a href="#how"><span data-ko>이용방법</span><span data-ru>Как отправить</span></a>
       <a href="#russia"><span data-ko>러시아 배송</span><span data-ru>В Россию</span></a>
+      <a href="#ask"><span data-ko>문의하기</span><span data-ru>Заявка</span></a>
       <a href="#contact"><span data-ko>연락처</span><span data-ru>Контакты</span></a>
     </nav>
     <div class="lang" role="group" aria-label="Language">
@@ -140,7 +162,7 @@
       </p>
       <div class="cta">
         <a class="btn btn-o" href="tel:01080980074">📞 010-8098-0074</a>
-        <a class="btn btn-w" href="#contact"><span data-ko>오시는 길</span><span data-ru>Как нас найти</span></a>
+        <a class="btn btn-w" href="#ask"><span data-ko>✉️ 문의하기</span><span data-ru>✉️ Оставить заявку</span></a>
       </div>
     </div>
   </section>
@@ -211,6 +233,40 @@
     </div>
   </section>
 
+  <section id="ask" class="ask">
+    <div class="wrap ask-box">
+      <div class="ask-side">
+        <h2><span data-ko>문의하기</span><span data-ru>Задать вопрос</span></h2>
+        <p><span data-ko>보낼 물건과 나라를 적어주시면 요금과 발송 방법을 안내해 드립니다. 작성 후 <b>문자로 보내기</b>를 누르면 휴대폰 문자 앱에 내용이 자동으로 들어갑니다.</span><span data-ru>Укажите, что и куда хотите отправить — мы сообщим стоимость. Нажмите <b>«Отправить SMS»</b>, и текст появится в приложении сообщений.</span></p>
+        <div class="hl">
+          <small><span data-ko>문의 받는 번호</span><span data-ru>Номер для заявок</span></small>
+          <b>010-8098-0074</b>
+          <small><span data-ko>문자가 안 되면 메시지를 복사해 카카오톡·텔레그램 등으로 보내주세요.</span><span data-ru>Если SMS не открывается, скопируйте текст и отправьте в мессенджер.</span></small>
+        </div>
+      </div>
+      <form id="askForm" novalidate>
+        <div><label for="f-name"><span data-ko>이름 *</span><span data-ru>Имя *</span></label><input id="f-name" autocomplete="name" required></div>
+        <div><label for="f-tel"><span data-ko>연락처 *</span><span data-ru>Телефон *</span></label><input id="f-tel" type="tel" autocomplete="tel" inputmode="tel" placeholder="010-0000-0000" required></div>
+        <div><label for="f-country"><span data-ko>도착 국가</span><span data-ru>Страна доставки</span></label>
+          <select id="f-country">
+            <option value="러시아 / Россия">러시아 / Россия</option>
+            <option value="카자흐스탄 / Казахстан">카자흐스탄 / Казахстан</option>
+            <option value="우즈베키스탄 / Узбекистан">우즈베키스탄 / Узбекистан</option>
+            <option value="키르기스스탄 / Кыргызстан">키르기스스탄 / Кыргызстан</option>
+            <option value="기타 / Другая">기타 / Другая</option>
+          </select></div>
+        <div><label for="f-kg"><span data-ko>예상 무게 (kg)</span><span data-ru>Примерный вес (кг)</span></label><input id="f-kg" type="number" min="0" step="0.1" inputmode="decimal"></div>
+        <div class="full"><label for="f-item"><span data-ko>물품 종류</span><span data-ru>Что отправляете</span></label><input id="f-item" placeholder="옷, 화장품, 서류… / одежда, косметика…"></div>
+        <div class="full"><label for="f-text"><span data-ko>문의 내용 *</span><span data-ru>Ваш вопрос *</span></label><textarea id="f-text" required></textarea></div>
+        <div class="full acts">
+          <button type="submit" class="b-sms"><span data-ko>📩 문자로 보내기</span><span data-ru>📩 Отправить SMS</span></button>
+          <button type="button" class="b-copy" id="copyBtn"><span data-ko>📋 메시지 복사</span><span data-ru>📋 Скопировать текст</span></button>
+        </div>
+        <div class="full msg" id="askMsg" role="status"></div>
+      </form>
+    </div>
+  </section>
+
   <section id="contact" class="contact">
     <div class="wrap">
       <h2><span data-ko>연락처 · 오시는 길</span><span data-ru>Контакты и адрес</span></h2>
@@ -259,6 +315,23 @@
     if(saved) setLang(saved);
     else if((navigator.language||'').toLowerCase().indexOf('ru')===0) setLang('ru');
   })();
+  {
+    const f=document.getElementById('askForm'), m=document.getElementById('askMsg');
+    const ru=()=>document.documentElement.lang==='ru';
+    const v=id=>document.getElementById(id).value.trim();
+    const say=(ko,r,bad)=>{m.textContent=ru()?r:ko;m.classList.toggle('err',!!bad)};
+    const build=()=>{
+      if(!v('f-name')||!v('f-tel')||!v('f-text')){say('이름, 연락처, 문의 내용을 입력해 주세요.','Заполните имя, телефон и вопрос.',true);return null}
+      return ['[EMS 문의 / Заявка]','이름/Имя: '+v('f-name'),'연락처/Тел: '+v('f-tel'),'국가/Страна: '+v('f-country'),
+        v('f-kg')?'무게/Вес: '+v('f-kg')+' kg':'',v('f-item')?'물품/Товар: '+v('f-item'):'','내용/Вопрос: '+v('f-text')].filter(Boolean).join('\n');
+    };
+    f.addEventListener('submit',e=>{e.preventDefault();const t=build();if(!t)return;
+      location.href='sms:01080980074?body='+encodeURIComponent(t);
+      say('문자 앱이 열리면 내용을 확인하고 전송 버튼을 눌러주세요. 열리지 않으면 "메시지 복사"를 이용해 주세요.','Проверьте текст в приложении сообщений и нажмите «Отправить». Если оно не открылось — скопируйте текст.');});
+    document.getElementById('copyBtn').addEventListener('click',async()=>{const t=build();if(!t)return;
+      try{await navigator.clipboard.writeText(t);say('복사했습니다. 010-8098-0074로 붙여넣어 보내주세요.','Скопировано. Отправьте на 010-8098-0074.')}
+      catch(e){say('복사가 안 됩니다. 010-8098-0074로 직접 연락해 주세요.','Не удалось скопировать. Позвоните: 010-8098-0074.',true)}});
+  }
 </script>
 </body>
 </html>
