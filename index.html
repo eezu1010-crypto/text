@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EMS 국제특송 · Экспресс-доставка в Россию</title>
+<meta name="description" content="서울 중구 마른내로 · EMS 국제특송으로 러시아 및 해외 배송. Экспресс-доставка товаров из Кореи в Россию и другие страны.">
+<style>
+  :root{
+    --navy:#2b3a8c; --navy-d:#1d2766; --orange:#e8892b; --red:#c8401c;
+    --ink:#1f2330; --muted:#5d6475; --bg:#f6f7fb; --card:#fff; --line:#e3e6ef;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic","Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg);line-height:1.6}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+
+  /* stripes motif */
+  .stripes{height:10px;background:repeating-linear-gradient(to bottom,var(--orange) 0 3px,transparent 3px 5px)}
+
+  header{position:sticky;top:0;z-index:10;background:#fff;border-bottom:3px solid var(--navy)}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:64px;gap:12px}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:800}
+  .logo b{font-style:italic;font-size:28px;color:var(--navy);letter-spacing:1px;
+    background:repeating-linear-gradient(to bottom,var(--navy) 0 4px,#fff 4px 5px);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+  .logo span{font-size:14px;color:var(--ink)}
+  .nav-links{display:flex;gap:22px;font-size:15px;font-weight:600}
+  .nav-links a:hover{color:var(--navy)}
+  .lang{display:flex;border:2px solid var(--navy);border-radius:999px;overflow:hidden}
+  .lang button{border:0;background:#fff;color:var(--navy);font-weight:700;padding:6px 12px;cursor:pointer;font-size:13px}
+  .lang button.on{background:var(--navy);color:#fff}
+
+  .hero{background:linear-gradient(135deg,var(--navy-d),var(--navy));color:#fff;position:relative;overflow:hidden}
+  .hero::after{content:"";position:absolute;right:-60px;top:40px;width:420px;height:180px;
+    background:repeating-linear-gradient(to bottom,var(--orange) 0 10px,transparent 10px 22px);opacity:.85;transform:skewX(-20deg)}
+  .hero .wrap{position:relative;z-index:1;padding-top:72px;padding-bottom:80px}
+  .tag{display:inline-block;background:var(--orange);color:#fff;font-weight:700;font-size:13px;padding:4px 12px;border-radius:999px;margin-bottom:18px}
+  .hero h1{font-size:clamp(30px,5.2vw,52px);line-height:1.2;font-weight:900;max-width:640px}
+  .hero h1 em{font-style:normal;color:#ffb25e}
+  .hero p{margin-top:16px;font-size:18px;opacity:.9;max-width:560px}
+  .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:14px 22px;border-radius:12px;font-weight:800;font-size:17px}
+  .btn-o{background:var(--orange);color:#fff}
+  .btn-o:hover{background:#d47719}
+  .btn-w{background:#fff;color:var(--navy)}
+
+  section{padding:72px 0}
+  h2{font-size:30px;font-weight:900;color:var(--navy-d);margin-bottom:8px}
+  .sub{color:var(--muted);margin-bottom:36px}
+  .grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:26px}
+  .card .ic{font-size:34px;margin-bottom:10px}
+  .card h3{font-size:19px;margin-bottom:6px}
+  .card p{color:var(--muted);font-size:15px}
+
+  .steps{counter-reset:s;display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+  .step{background:#fff;border-radius:16px;padding:26px;border-top:5px solid var(--orange);position:relative}
+  .step::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:38px;height:38px;border-radius:50%;
+    background:var(--navy);color:#fff;font-weight:800;margin-bottom:12px}
+  .step h3{font-size:18px;margin-bottom:4px}
+  .step p{color:var(--muted);font-size:15px}
+
+  .ru{background:#fff}
+  .ru-banner{display:grid;grid-template-columns:1.2fr 1fr;gap:30px;align-items:center}
+  .ru-banner .big{font-size:clamp(28px,4vw,44px);font-weight:900;color:var(--navy);line-height:1.2}
+  .ru-banner .big strong{color:var(--red);font-family:Georgia,"Times New Roman",serif;font-size:1.25em;display:block}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+  .chip{background:var(--bg);border:1px solid var(--line);padding:6px 14px;border-radius:999px;font-size:14px;font-weight:600}
+  .note{background:#fff7ee;border:1px solid #f3d3ae;border-radius:16px;padding:24px}
+  .note h3{color:var(--red);margin-bottom:8px}
+  .note ul{padding-left:18px;color:var(--muted);font-size:15px}
+  .note li{margin:4px 0}
+
+  .contact{background:var(--navy-d);color:#fff}
+  .contact h2{color:#fff}
+  .contact .sub{color:#c9cee8}
+  .phones{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+  .phone{display:flex;align-items:center;gap:14px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:16px;padding:20px}
+  .phone:hover{background:rgba(255,255,255,.15)}
+  .phone .ic{width:48px;height:48px;border-radius:50%;background:var(--orange);display:grid;place-items:center;font-size:22px;flex:none}
+  .phone small{display:block;color:#c9cee8;font-size:13px}
+  .phone b{font-size:22px;letter-spacing:.5px}
+  .addr{margin-top:26px;display:flex;flex-wrap:wrap;align-items:center;gap:14px 24px;background:#fff;color:var(--ink);border-radius:16px;padding:22px}
+  .addr .t{font-size:20px;font-weight:800}
+  .addr .maps{display:flex;gap:8px;flex-wrap:wrap;margin-left:auto}
+  .addr .maps a{padding:10px 16px;border-radius:10px;background:var(--bg);border:1px solid var(--line);font-weight:700;font-size:14px}
+  .addr .maps a:hover{border-color:var(--navy)}
+
+  footer{background:#11163d;color:#9aa1c7;font-size:13px;padding:24px 0;text-align:center}
+
+  .callbar{display:none}
+  @media (max-width:760px){
+    .nav-links{display:none}
+    .ru-banner{grid-template-columns:1fr}
+    .hero::after{width:260px;height:120px;top:auto;bottom:10px;opacity:.35}
+    section{padding:56px 0}
+    .callbar{display:flex;position:fixed;bottom:0;left:0;right:0;z-index:20;box-shadow:0 -4px 16px rgba(0,0,0,.15)}
+    .callbar a{flex:1;text-align:center;padding:15px 0;font-weight:800;color:#fff}
+    .callbar a:first-child{background:var(--orange)} .callbar a:last-child{background:var(--navy)}
+    footer{padding-bottom:80px}
+  }
+  [data-ru]{display:none}
+  html[lang="ru"] [data-ko]{display:none}
+  html[lang="ru"] [data-ru]{display:revert}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a href="#top" class="logo"><b>EMS</b><span data-ko>국제특송</span><span data-ru>Почта</span></a>
+    <nav class="nav-links">
+      <a href="#service"><span data-ko>서비스</span><span data-ru>Услуги</span></a>
+      <a href="#how"><span data-ko>이용방법</span><span data-ru>Как отправить</span></a>
+      <a href="#russia"><span data-ko>러시아 배송</span><span data-ru>В Россию</span></a>
+      <a href="#contact"><span data-ko>연락처</span><span data-ru>Контакты</span></a>
+    </nav>
+    <div class="lang" role="group" aria-label="Language">
+      <button id="btn-ko" class="on" onclick="setLang('ko')">한국어</button>
+      <button id="btn-ru" onclick="setLang('ru')">Русский</button>
+    </div>
+  </div>
+  <div class="stripes"></div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap">
+      <span class="tag">EXPRESS MAIL SERVICE</span>
+      <h1>
+        <span data-ko>한국에서 <em>러시아</em>까지,<br>빠르고 안전한 국제특송</span>
+        <span data-ru>Экспресс-доставка товаров <em>в Россию</em> и в другие страны</span>
+      </h1>
+      <p>
+        <span data-ko>EMS로 러시아와 CIS, 전 세계 어디든 보내드립니다. 포장부터 발송까지 한 번에 도와드려요.</span>
+        <span data-ru>Отправляем посылки из Кореи через EMS в Россию, страны СНГ и по всему миру. Поможем с упаковкой и оформлением.</span>
+      </p>
+      <div class="cta">
+        <a class="btn btn-o" href="tel:01080980074">📞 010-8098-0074</a>
+        <a class="btn btn-w" href="#contact"><span data-ko>오시는 길</span><span data-ru>Как нас найти</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section id="service">
+    <div class="wrap">
+      <h2><span data-ko>서비스 안내</span><span data-ru>Наши услуги</span></h2>
+      <p class="sub"><span data-ko>개인 소포부터 사업자 화물까지 상담해 드립니다.</span><span data-ru>От личных посылок до товаров для бизнеса — проконсультируем.</span></p>
+      <div class="grid">
+        <div class="card"><div class="ic">✈️</div>
+          <h3><span data-ko>EMS 국제특송</span><span data-ru>Экспресс-доставка EMS</span></h3>
+          <p><span data-ko>러시아 및 해외 각국으로 빠른 항공 배송.</span><span data-ru>Быстрая авиадоставка в Россию и другие страны.</span></p></div>
+        <div class="card"><div class="ic">📦</div>
+          <h3><span data-ko>포장 대행</span><span data-ru>Упаковка</span></h3>
+          <p><span data-ko>파손되지 않도록 꼼꼼하게 포장해 드립니다.</span><span data-ru>Надёжно упакуем ваши вещи для перевозки.</span></p></div>
+        <div class="card"><div class="ic">📝</div>
+          <h3><span data-ko>서류 작성 도움</span><span data-ru>Оформление документов</span></h3>
+          <p><span data-ko>송장·세관 신고서 작성을 도와드립니다.</span><span data-ru>Поможем заполнить накладную и таможенную декларацию.</span></p></div>
+        <div class="card"><div class="ic">🔎</div>
+          <h3><span data-ko>배송 조회 안내</span><span data-ru>Отслеживание</span></h3>
+          <p><span data-ko>발송 후 운송장 번호로 배송 상황을 확인하실 수 있습니다.</span><span data-ru>После отправки вы получите трек-номер для отслеживания.</span></p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="how" style="background:#eef0f8">
+    <div class="wrap">
+      <h2><span data-ko>이용 방법</span><span data-ru>Как отправить посылку</span></h2>
+      <p class="sub"><span data-ko>간단한 4단계로 발송이 끝납니다.</span><span data-ru>Всего 4 простых шага.</span></p>
+      <div class="steps">
+        <div class="step"><h3><span data-ko>전화 문의</span><span data-ru>Позвоните нам</span></h3>
+          <p><span data-ko>보낼 물건과 도착 국가를 알려주세요. 요금을 안내해 드립니다.</span><span data-ru>Расскажите, что и куда отправляете — мы сообщим стоимость.</span></p></div>
+        <div class="step"><h3><span data-ko>물건 가져오기</span><span data-ru>Привезите посылку</span></h3>
+          <p><span data-ko>매장(서울 중구 마른내로 159-8)으로 방문해 주세요.</span><span data-ru>Приходите к нам: Сеул, Чунгу, Марыннэ-ро 159-8.</span></p></div>
+        <div class="step"><h3><span data-ko>포장·접수</span><span data-ru>Упаковка и оформление</span></h3>
+          <p><span data-ko>무게를 재고 포장 후 서류를 작성합니다.</span><span data-ru>Взвешиваем, упаковываем и оформляем документы.</span></p></div>
+        <div class="step"><h3><span data-ko>발송·조회</span><span data-ru>Отправка и трекинг</span></h3>
+          <p><span data-ko>운송장 번호로 언제든 배송을 확인하세요.</span><span data-ru>Следите за посылкой по трек-номеру.</span></p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="russia" class="ru">
+    <div class="wrap ru-banner">
+      <div>
+        <div class="big">
+          <span data-ko>러시아 전 지역 배송</span><span data-ru>Экспресс-доставка</span>
+          <strong>в РОССИЮ</strong>
+          <span data-ko>그리고 다른 나라로</span><span data-ru>и в другие страны</span>
+        </div>
+        <div class="chips">
+          <span class="chip">🇷🇺 <span data-ko>러시아</span><span data-ru>Россия</span></span>
+          <span class="chip">🇰🇿 <span data-ko>카자흐스탄</span><span data-ru>Казахстан</span></span>
+          <span class="chip">🇺🇿 <span data-ko>우즈베키스탄</span><span data-ru>Узбекистан</span></span>
+          <span class="chip">🇰🇬 <span data-ko>키르기스스탄</span><span data-ru>Кыргызстан</span></span>
+          <span class="chip">🌍 <span data-ko>기타 국가 문의</span><span data-ru>Другие страны — по запросу</span></span>
+        </div>
+      </div>
+      <div class="note">
+        <h3><span data-ko>⚠️ 발송 전 확인해 주세요</span><span data-ru>⚠️ Перед отправкой</span></h3>
+        <ul>
+          <li><span data-ko>국가별로 발송이 제한되는 물품이 있습니다.</span><span data-ru>В каждой стране есть товары, запрещённые к пересылке.</span></li>
+          <li><span data-ko>배터리·액체·의약품 등은 미리 문의해 주세요.</span><span data-ru>Аккумуляторы, жидкости, лекарства — уточняйте заранее.</span></li>
+          <li><span data-ko>받는 분 이름·주소·연락처를 정확히 준비해 주세요.</span><span data-ru>Подготовьте точные имя, адрес и телефон получателя.</span></li>
+          <li><span data-ko>요금은 무게·국가에 따라 다르니 전화로 문의해 주세요.</span><span data-ru>Стоимость зависит от веса и страны — звоните.</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="contact">
+    <div class="wrap">
+      <h2><span data-ko>연락처 · 오시는 길</span><span data-ru>Контакты и адрес</span></h2>
+      <p class="sub"><span data-ko>번호를 누르면 바로 전화가 연결됩니다.</span><span data-ru>Нажмите на номер, чтобы позвонить.</span></p>
+      <div class="phones">
+        <a class="phone" href="tel:0222795829"><div class="ic">☎️</div><div><small><span data-ko>사무실</span><span data-ru>Офис</span></small><b>02-2279-5829</b></div></a>
+        <a class="phone" href="tel:01048535824"><div class="ic">📱</div><div><small><span data-ko>휴대폰</span><span data-ru>Мобильный</span></small><b>010-4853-5824</b></div></a>
+        <a class="phone" href="tel:01080980074"><div class="ic">📱</div><div><small><span data-ko>휴대폰</span><span data-ru>Мобильный</span></small><b>010-8098-0074</b></div></a>
+      </div>
+      <div class="addr">
+        <div>📍</div>
+        <div>
+          <div class="t">서울시 중구 마른내로 159-8</div>
+          <div style="color:var(--muted);font-size:14px">159-8 Mareunnae-ro, Jung-gu, Seoul</div>
+        </div>
+        <div class="maps">
+          <a href="https://map.naver.com/p/search/%EC%84%9C%EC%9A%B8%20%EC%A4%91%EA%B5%AC%20%EB%A7%88%EB%A5%B8%EB%82%B4%EB%A1%9C%20159-8" target="_blank" rel="noopener"><span data-ko>네이버 지도</span><span data-ru>Naver Map</span></a>
+          <a href="https://map.kakao.com/?q=%EC%84%9C%EC%9A%B8%20%EC%A4%91%EA%B5%AC%20%EB%A7%88%EB%A5%B8%EB%82%B4%EB%A1%9C%20159-8" target="_blank" rel="noopener"><span data-ko>카카오맵</span><span data-ru>Kakao Map</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span data-ko>EMS 국제특송 · 서울시 중구 마른내로 159-8 · ☎ 02-2279-5829</span>
+    <span data-ru>EMS Почта · Сеул, Чунгу, Марыннэ-ро 159-8 · ☎ 02-2279-5829</span>
+  </div>
+</footer>
+
+<div class="callbar">
+  <a href="tel:01080980074">📞 <span data-ko>전화하기</span><span data-ru>Позвонить</span></a>
+  <a href="#contact">📍 <span data-ko>오시는 길</span><span data-ru>Адрес</span></a>
+</div>
+
+<script>
+  function setLang(l){
+    document.documentElement.lang = l;
+    document.getElementById('btn-ko').classList.toggle('on', l==='ko');
+    document.getElementById('btn-ru').classList.toggle('on', l==='ru');
+    try{ localStorage.setItem('lang', l) }catch(e){}
+  }
+  (function(){
+    var saved; try{ saved = localStorage.getItem('lang') }catch(e){}
+    if(saved) setLang(saved);
+    else if((navigator.language||'').toLowerCase().indexOf('ru')===0) setLang('ru');
+  })();
+</script>
+</body>
+</html>
