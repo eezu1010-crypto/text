@@ -303,6 +303,7 @@
   <a href="#contact">📍 <span data-ko>오시는 길</span><span data-ru>Адрес</span></a>
 </div>
 
+<script src="config.js"></script>
 <script>
   function setLang(l){
     document.documentElement.lang = l;
@@ -315,8 +316,7 @@
     if(saved) setLang(saved);
     else if((navigator.language||'').toLowerCase().indexOf('ru')===0) setLang('ru');
   })();
-  // 텔레그램 중계 주소 (Cloudflare Worker). 여기에 workers.dev 주소를 넣어야 접수가 됩니다.
-  const TG_ENDPOINT='';
+  const TG_ENDPOINT=(window.TG_ENDPOINT||'').trim();
   {
     const f=document.getElementById('askForm'), m=document.getElementById('askMsg');
     const ru=()=>document.documentElement.lang==='ru';
