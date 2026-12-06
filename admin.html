@@ -40,11 +40,6 @@
     <p class="sub">버튼을 누르면 홈페이지 문의 접수와 똑같은 경로로 테스트 메시지를 보냅니다. 텔레그램에 메시지가 오면 정상입니다.</p>
 
     <div class="field">
-      <label for="ep">중계 주소 (Cloudflare Worker)</label>
-      <input id="ep" type="url" placeholder="https://ems-inquiry.○○○.workers.dev" autocomplete="off">
-      <div class="hint" id="epHint"></div>
-    </div>
-    <div class="field">
       <label for="msg">테스트 내용</label>
       <textarea id="msg">텔레그램 알림 테스트입니다.</textarea>
     </div>
@@ -56,15 +51,11 @@
 <script src="config.js"></script>
 <script>
 {
-  const ep=document.getElementById('ep'), hint=document.getElementById('epHint'),
-        btn=document.getElementById('send'), res=document.getElementById('res'), msg=document.getElementById('msg');
-  const cfg=(window.TG_ENDPOINT||'').trim();
-  ep.value=cfg;
-  hint.textContent=cfg?'홈페이지에 연결된 주소입니다.':'홈페이지에 아직 주소가 연결되지 않았습니다. 여기에 직접 넣어 테스트할 수 있습니다.';
+  const btn=document.getElementById('send'), res=document.getElementById('res'), msg=document.getElementById('msg');
+  const url=(window.TG_ENDPOINT||'').trim();
   const show=(ok,t,d)=>{res.className='res '+(ok?'ok':'bad');res.textContent=t;if(d){const s=document.createElement('small');s.textContent=d;res.appendChild(s)}};
   btn.addEventListener('click',async()=>{
-    const url=ep.value.trim();
-    if(!/^https:\/\/\S+$/.test(url)){show(false,'중계 주소를 입력해 주세요.','https:// 로 시작하는 workers.dev 주소');return}
+    if(!url){show(false,'❌ 텔레그램 연결이 아직 설정되지 않았습니다.','config.js에 Cloudflare Worker 주소를 넣어야 합니다.');return}
     btn.disabled=true;show(true,'보내는 중…');
     const now=new Date().toLocaleString('ko-KR');
     try{
