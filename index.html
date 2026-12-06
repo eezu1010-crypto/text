@@ -7,7 +7,7 @@
 <meta name="description" content="서울 중구 마른내로 · EMS 국제특송으로 러시아 및 해외 배송. Экспресс-доставка товаров из Кореи в Россию и другие страны.">
 <style>
   :root{
-    --navy:#2b3a8c; --navy-d:#1d2766; --orange:#e8892b; --red:#c8401c;
+    --navy:#2b3a8c; --navy-d:#1d2766; --orange:#e8892b; --yellow:#ffd23f; --yellow-l:#fff6cc; --red:#c8401c;
     --ink:#1f2330; --muted:#5d6475; --bg:#f6f7fb; --card:#fff; --line:#e3e6ef;
   }
   *{box-sizing:border-box;margin:0;padding:0}
@@ -35,15 +35,16 @@
   .hero::after{content:"";position:absolute;right:-60px;top:40px;width:420px;height:180px;
     background:repeating-linear-gradient(to bottom,var(--orange) 0 10px,transparent 10px 22px);opacity:.85;transform:skewX(-20deg)}
   .hero .wrap{position:relative;z-index:1;padding-top:72px;padding-bottom:80px}
-  .tag{display:inline-block;background:var(--orange);color:#fff;font-weight:700;font-size:13px;padding:4px 12px;border-radius:999px;margin-bottom:18px}
+  .tag{display:inline-block;background:var(--yellow);color:var(--navy-d);font-weight:700;font-size:13px;padding:4px 12px;border-radius:999px;margin-bottom:18px}
   .hero h1{font-size:clamp(30px,5.2vw,52px);line-height:1.2;font-weight:900;max-width:640px}
-  .hero h1 em{font-style:normal;color:#ffb25e}
+  .hero h1 em{font-style:normal;color:var(--yellow)}
   .hero p{margin-top:16px;font-size:18px;opacity:.9;max-width:560px}
   .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
   .btn{display:inline-flex;align-items:center;gap:8px;padding:14px 22px;border-radius:12px;font-weight:800;font-size:17px}
   .btn-o{background:var(--orange);color:#fff}
   .btn-o:hover{background:#d47719}
-  .btn-w{background:#fff;color:var(--navy)}
+  .btn-w{background:var(--yellow);color:var(--navy-d)}
+  .btn-w:hover{background:#ffc400}
 
   section{padding:72px 0}
   h2{font-size:30px;font-weight:900;color:var(--navy-d);margin-bottom:8px}
@@ -57,7 +58,7 @@
   .steps{counter-reset:s;display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
   .step{background:#fff;border-radius:16px;padding:26px;border-top:5px solid var(--orange);position:relative}
   .step::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:38px;height:38px;border-radius:50%;
-    background:var(--navy);color:#fff;font-weight:800;margin-bottom:12px}
+    background:var(--yellow);color:var(--navy-d);font-weight:800;margin-bottom:12px}
   .step h3{font-size:18px;margin-bottom:4px}
   .step p{color:var(--muted);font-size:15px}
 
@@ -66,8 +67,8 @@
   .ru-banner .big{font-size:clamp(28px,4vw,44px);font-weight:900;color:var(--navy);line-height:1.2}
   .ru-banner .big strong{color:var(--red);font-family:Georgia,"Times New Roman",serif;font-size:1.25em;display:block}
   .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
-  .chip{background:var(--bg);border:1px solid var(--line);padding:6px 14px;border-radius:999px;font-size:14px;font-weight:600}
-  .note{background:#fff7ee;border:1px solid #f3d3ae;border-radius:16px;padding:24px}
+  .chip{background:var(--yellow-l);border:1px solid var(--line);padding:6px 14px;border-radius:999px;font-size:14px;font-weight:600}
+  .note{background:var(--yellow-l);border:1px solid #f2dc7a;border-radius:16px;padding:24px}
   .note h3{color:var(--red);margin-bottom:8px}
   .note ul{padding-left:18px;color:var(--muted);font-size:15px}
   .note li{margin:4px 0}
@@ -81,6 +82,7 @@
   .phone .ic{width:48px;height:48px;border-radius:50%;background:var(--orange);display:grid;place-items:center;font-size:22px;flex:none}
   .phone small{display:block;color:#c9cee8;font-size:13px}
   .phone b{font-size:22px;letter-spacing:.5px}
+  .phone.main b{color:var(--yellow)}
   .addr{margin-top:26px;display:flex;flex-wrap:wrap;align-items:center;gap:14px 24px;background:#fff;color:var(--ink);border-radius:16px;padding:22px}
   .addr .t{font-size:20px;font-weight:800}
   .addr .maps{display:flex;gap:8px;flex-wrap:wrap;margin-left:auto}
@@ -97,7 +99,7 @@
     section{padding:56px 0}
     .callbar{display:flex;position:fixed;bottom:0;left:0;right:0;z-index:20;box-shadow:0 -4px 16px rgba(0,0,0,.15)}
     .callbar a{flex:1;text-align:center;padding:15px 0;font-weight:800;color:#fff}
-    .callbar a:first-child{background:var(--orange)} .callbar a:last-child{background:var(--navy)}
+    .callbar a:first-child{background:var(--orange)} .callbar a:last-child{background:var(--yellow);color:var(--navy-d)}
     footer{padding-bottom:80px}
   }
   [data-ru]{display:none}
@@ -164,7 +166,7 @@
     </div>
   </section>
 
-  <section id="how" style="background:#eef0f8">
+  <section id="how" style="background:#fffbea">
     <div class="wrap">
       <h2><span data-ko>이용 방법</span><span data-ru>Как отправить посылку</span></h2>
       <p class="sub"><span data-ko>간단한 4단계로 발송이 끝납니다.</span><span data-ru>Всего 4 простых шага.</span></p>
@@ -216,7 +218,7 @@
       <div class="phones">
         <a class="phone" href="tel:0222795829"><div class="ic">☎️</div><div><small><span data-ko>사무실</span><span data-ru>Офис</span></small><b>02-2279-5829</b></div></a>
         <a class="phone" href="tel:01048535824"><div class="ic">📱</div><div><small><span data-ko>휴대폰</span><span data-ru>Мобильный</span></small><b>010-4853-5824</b></div></a>
-        <a class="phone" href="tel:01080980074"><div class="ic">📱</div><div><small><span data-ko>휴대폰</span><span data-ru>Мобильный</span></small><b>010-8098-0074</b></div></a>
+        <a class="phone main" href="tel:01080980074"><div class="ic">📱</div><div><small><span data-ko>휴대폰</span><span data-ru>Мобильный</span></small><b>010-8098-0074</b></div></a>
       </div>
       <div class="addr">
         <div>📍</div>
