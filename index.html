@@ -261,7 +261,6 @@
         <input id="f-web" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px">
         <div class="full acts">
           <button type="submit" class="b-sms" id="sendBtn"><span data-ko>✅ 접수하기</span><span data-ru>✅ Отправить заявку</span></button>
-          <button type="button" class="b-copy" id="smsBtn"><span data-ko>📩 문자로 보내기</span><span data-ru>📩 SMS</span></button>
         </div>
         <div class="full msg" id="askMsg" role="status"></div>
       </form>
@@ -316,7 +315,7 @@
     if(saved) setLang(saved);
     else if((navigator.language||'').toLowerCase().indexOf('ru')===0) setLang('ru');
   })();
-  // 텔레그램 중계 주소 (Cloudflare Worker). 비워두면 '문자로 보내기' 방식으로 동작합니다.
+  // 텔레그램 중계 주소 (Cloudflare Worker). 여기에 workers.dev 주소를 넣어야 접수가 됩니다.
   const TG_ENDPOINT='';
   {
     const f=document.getElementById('askForm'), m=document.getElementById('askMsg');
@@ -328,21 +327,18 @@
       return ['[EMS 문의 / Заявка]','이름/Имя: '+v('f-name'),'연락처/Тел: '+v('f-tel'),'국가/Страна: '+v('f-country'),
         v('f-kg')?'무게/Вес: '+v('f-kg')+' kg':'',v('f-item')?'물품/Товар: '+v('f-item'):'','내용/Вопрос: '+v('f-text')].filter(Boolean).join('\n');
     };
-    const sms=t=>{location.href='sms:01080980074?body='+encodeURIComponent(t);
-      say('문자 앱이 열리면 내용을 확인하고 전송 버튼을 눌러주세요. 열리지 않으면 010-8098-0074로 전화해 주세요.','Проверьте текст в приложении сообщений и нажмите «Отправить». Если оно не открылось — позвоните: 010-8098-0074.')};
-    const btn=document.getElementById('sendBtn'), smsBtn=document.getElementById('smsBtn');
-    if(!TG_ENDPOINT) smsBtn.style.display='none';
-    smsBtn.addEventListener('click',()=>{const t=build();if(t)sms(t)});
-    f.addEventListener('submit',async e=>{e.preventDefault();const t=build();if(!t)return;
-      if(!TG_ENDPOINT){sms(t);return}
-      btn.disabled=true;say('보내는 중…','Отправляем…');
+    const btn=document.getElementById('sendBtn');
+    const fail=()=>say('지금은 접수가 되지 않습니다. 010-8098-0074로 전화 주세요.','Сейчас заявку отправить нельзя. Позвоните: 010-8098-0074.',true);
+    f.addEventListener('submit',async e=>{e.preventDefault();if(!build())return;
+      if(!TG_ENDPOINT){fail();return}
+      btn.disabled=true;say('접수 중…','Отправляем…');
       try{
         const r=await fetch(TG_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json'},
           body:JSON.stringify({name:v('f-name'),tel:v('f-tel'),country:v('f-country'),kg:v('f-kg'),item:v('f-item'),text:v('f-text'),website:v('f-web'),lang:document.documentElement.lang})});
         const j=await r.json().catch(()=>({}));
         if(!r.ok||!j.ok) throw 0;
-        f.reset();say('접수되었습니다! 확인 후 연락드리겠습니다.','Заявка принята! Мы скоро свяжемся с вами.');
-      }catch(err){say('전송에 실패했습니다. "문자로 보내기"를 누르거나 010-8098-0074로 연락해 주세요.','Не удалось отправить. Нажмите «SMS» или позвоните: 010-8098-0074.',true)}
+        f.reset();say('✅ 접수 완료! 확인 후 연락드리겠습니다.','✅ Заявка принята! Мы скоро свяжемся с вами.');
+      }catch(err){fail()}
       finally{btn.disabled=false}
     });
   }
