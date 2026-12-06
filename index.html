@@ -237,11 +237,11 @@
     <div class="wrap ask-box">
       <div class="ask-side">
         <h2><span data-ko>문의하기</span><span data-ru>Задать вопрос</span></h2>
-        <p><span data-ko>보낼 물건과 나라를 적어주시면 요금과 발송 방법을 안내해 드립니다. <b>문의 접수하기</b>를 누르면 바로 담당자에게 전달됩니다.</span><span data-ru>Укажите, что и куда хотите отправить — мы сообщим стоимость. Нажмите <b>«Отправить заявку»</b> — она сразу придёт нам.</span></p>
+        <p><span data-ko>보낼 물건과 나라를 적어주시면 요금과 발송 방법을 안내해 드립니다. <b>접수하기</b>를 누르면 바로 담당자에게 전달됩니다.</span><span data-ru>Укажите, что и куда хотите отправить — мы сообщим стоимость. Нажмите <b>«Отправить заявку»</b> — она сразу придёт нам.</span></p>
         <div class="hl">
           <small><span data-ko>문의 받는 번호</span><span data-ru>Номер для заявок</span></small>
           <b>010-8098-0074</b>
-          <small><span data-ko>문자가 안 되면 메시지를 복사해 카카오톡·텔레그램 등으로 보내주세요.</span><span data-ru>Если SMS не открывается, скопируйте текст и отправьте в мессенджер.</span></small>
+          <small><span data-ko>급한 문의는 이 번호로 바로 전화해 주세요.</span><span data-ru>По срочным вопросам звоните по этому номеру.</span></small>
         </div>
       </div>
       <form id="askForm" novalidate style="position:relative">
@@ -260,9 +260,8 @@
         <div class="full"><label for="f-text"><span data-ko>문의 내용 *</span><span data-ru>Ваш вопрос *</span></label><textarea id="f-text" required></textarea></div>
         <input id="f-web" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px">
         <div class="full acts">
-          <button type="submit" class="b-sms" id="sendBtn"><span data-ko>✅ 문의 접수하기</span><span data-ru>✅ Отправить заявку</span></button>
+          <button type="submit" class="b-sms" id="sendBtn"><span data-ko>✅ 접수하기</span><span data-ru>✅ Отправить заявку</span></button>
           <button type="button" class="b-copy" id="smsBtn"><span data-ko>📩 문자로 보내기</span><span data-ru>📩 SMS</span></button>
-          <button type="button" class="b-copy" id="copyBtn"><span data-ko>📋 메시지 복사</span><span data-ru>📋 Скопировать текст</span></button>
         </div>
         <div class="full msg" id="askMsg" role="status"></div>
       </form>
@@ -330,7 +329,7 @@
         v('f-kg')?'무게/Вес: '+v('f-kg')+' kg':'',v('f-item')?'물품/Товар: '+v('f-item'):'','내용/Вопрос: '+v('f-text')].filter(Boolean).join('\n');
     };
     const sms=t=>{location.href='sms:01080980074?body='+encodeURIComponent(t);
-      say('문자 앱이 열리면 내용을 확인하고 전송 버튼을 눌러주세요. 열리지 않으면 "메시지 복사"를 이용해 주세요.','Проверьте текст в приложении сообщений и нажмите «Отправить». Если оно не открылось — скопируйте текст.')};
+      say('문자 앱이 열리면 내용을 확인하고 전송 버튼을 눌러주세요. 열리지 않으면 010-8098-0074로 전화해 주세요.','Проверьте текст в приложении сообщений и нажмите «Отправить». Если оно не открылось — позвоните: 010-8098-0074.')};
     const btn=document.getElementById('sendBtn'), smsBtn=document.getElementById('smsBtn');
     if(!TG_ENDPOINT) smsBtn.style.display='none';
     smsBtn.addEventListener('click',()=>{const t=build();if(t)sms(t)});
@@ -346,9 +345,6 @@
       }catch(err){say('전송에 실패했습니다. "문자로 보내기"를 누르거나 010-8098-0074로 연락해 주세요.','Не удалось отправить. Нажмите «SMS» или позвоните: 010-8098-0074.',true)}
       finally{btn.disabled=false}
     });
-    document.getElementById('copyBtn').addEventListener('click',async()=>{const t=build();if(!t)return;
-      try{await navigator.clipboard.writeText(t);say('복사했습니다. 010-8098-0074로 붙여넣어 보내주세요.','Скопировано. Отправьте на 010-8098-0074.')}
-      catch(e){say('복사가 안 됩니다. 010-8098-0074로 직접 연락해 주세요.','Не удалось скопировать. Позвоните: 010-8098-0074.',true)}});
   }
 </script>
 </body>
