@@ -55,7 +55,7 @@
   const url=(window.TG_ENDPOINT||'').trim();
   const show=(ok,t,d)=>{res.className='res '+(ok?'ok':'bad');res.textContent=t;if(d){const s=document.createElement('small');s.textContent=d;res.appendChild(s)}};
   btn.addEventListener('click',async()=>{
-    if(!url){show(false,'❌ 텔레그램 연결이 아직 설정되지 않았습니다.','config.js에 Cloudflare Worker 주소를 넣어야 합니다.');return}
+    if(!url){show(false,'❌ 텔레그램 연결이 아직 설정되지 않았습니다.','config.js 설정을 확인하세요.');return}
     btn.disabled=true;show(true,'보내는 중…');
     const now=new Date().toLocaleString('ko-KR');
     try{
@@ -63,11 +63,12 @@
         body:JSON.stringify({name:'🔧 관리자 테스트',tel:'-',country:'-',text:(msg.value.trim()||'테스트')+' ('+now+')',lang:'ko'})});
       const j=await r.json().catch(()=>({}));
       if(r.ok&&j.ok) show(true,'✅ 발송 성공! 텔레그램을 확인하세요.',now);
-      else if(r.status===502) show(false,'❌ 텔레그램이 거절했습니다.','Worker의 BOT_TOKEN 또는 CHAT_ID 값이 틀렸거나, 봇에게 먼저 메시지를 보내지 않았을 수 있습니다.');
-      else if(r.status===405) show(false,'❌ Worker 코드가 다릅니다.','Edit code에 worker.js 내용을 붙여넣고 Deploy 했는지 확인하세요.');
-      else show(false,'❌ 발송 실패 (HTTP '+r.status+')','Worker 코드와 설정을 확인하세요.');
+      else if(j.error==='not configured') show(false,'❌ 텔레그램 설정이 없습니다.','Railway 환경변수에 TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID를 넣고 다시 배포(Redeploy)하세요.');
+      else if(r.status===502) show(false,'❌ 텔레그램이 거절했습니다.','토큰 또는 챗 아이디 값이 틀렸거나, 봇에게 먼저 메시지를 보내지 않았을 수 있습니다. Railway 로그(Deploy Logs)를 확인하세요.');
+      else if(r.status===429) show(false,'❌ 너무 자주 보냈습니다.','1분 뒤에 다시 시도하세요.');
+      else show(false,'❌ 발송 실패 (HTTP '+r.status+')','Railway에 최신 코드가 배포되었는지 확인하세요.');
     }catch(e){
-      show(false,'❌ 중계 주소에 연결할 수 없습니다.','주소가 맞는지, Worker가 Deploy 되었는지, ALLOWED_ORIGIN 값이 이 페이지 주소와 맞는지 확인하세요.');
+      show(false,'❌ 서버에 연결할 수 없습니다.','Railway 주소로 이 페이지를 열었는지 확인하세요.');
     }finally{btn.disabled=false}
   });
 }

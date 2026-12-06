@@ -1,2 +1,2 @@
-// 텔레그램 중계 주소 (Cloudflare Worker). 여기에 workers.dev 주소를 넣으면 홈페이지 접수와 관리자 테스트에 함께 쓰입니다.
-window.TG_ENDPOINT = '';
+// 문의를 텔레그램으로 보내는 주소. Railway 서버(server.js)의 /api/inquiry 를 사용합니다.
+window.TG_ENDPOINT = '/api/inquiry';
