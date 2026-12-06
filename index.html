@@ -237,14 +237,14 @@
     <div class="wrap ask-box">
       <div class="ask-side">
         <h2><span data-ko>문의하기</span><span data-ru>Задать вопрос</span></h2>
-        <p><span data-ko>보낼 물건과 나라를 적어주시면 요금과 발송 방법을 안내해 드립니다. 작성 후 <b>문자로 보내기</b>를 누르면 휴대폰 문자 앱에 내용이 자동으로 들어갑니다.</span><span data-ru>Укажите, что и куда хотите отправить — мы сообщим стоимость. Нажмите <b>«Отправить SMS»</b>, и текст появится в приложении сообщений.</span></p>
+        <p><span data-ko>보낼 물건과 나라를 적어주시면 요금과 발송 방법을 안내해 드립니다. <b>문의 접수하기</b>를 누르면 바로 담당자에게 전달됩니다.</span><span data-ru>Укажите, что и куда хотите отправить — мы сообщим стоимость. Нажмите <b>«Отправить заявку»</b> — она сразу придёт нам.</span></p>
         <div class="hl">
           <small><span data-ko>문의 받는 번호</span><span data-ru>Номер для заявок</span></small>
           <b>010-8098-0074</b>
           <small><span data-ko>문자가 안 되면 메시지를 복사해 카카오톡·텔레그램 등으로 보내주세요.</span><span data-ru>Если SMS не открывается, скопируйте текст и отправьте в мессенджер.</span></small>
         </div>
       </div>
-      <form id="askForm" novalidate>
+      <form id="askForm" novalidate style="position:relative">
         <div><label for="f-name"><span data-ko>이름 *</span><span data-ru>Имя *</span></label><input id="f-name" autocomplete="name" required></div>
         <div><label for="f-tel"><span data-ko>연락처 *</span><span data-ru>Телефон *</span></label><input id="f-tel" type="tel" autocomplete="tel" inputmode="tel" placeholder="010-0000-0000" required></div>
         <div><label for="f-country"><span data-ko>도착 국가</span><span data-ru>Страна доставки</span></label>
@@ -258,8 +258,10 @@
         <div><label for="f-kg"><span data-ko>예상 무게 (kg)</span><span data-ru>Примерный вес (кг)</span></label><input id="f-kg" type="number" min="0" step="0.1" inputmode="decimal"></div>
         <div class="full"><label for="f-item"><span data-ko>물품 종류</span><span data-ru>Что отправляете</span></label><input id="f-item" placeholder="옷, 화장품, 서류… / одежда, косметика…"></div>
         <div class="full"><label for="f-text"><span data-ko>문의 내용 *</span><span data-ru>Ваш вопрос *</span></label><textarea id="f-text" required></textarea></div>
+        <input id="f-web" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px">
         <div class="full acts">
-          <button type="submit" class="b-sms"><span data-ko>📩 문자로 보내기</span><span data-ru>📩 Отправить SMS</span></button>
+          <button type="submit" class="b-sms" id="sendBtn"><span data-ko>✅ 문의 접수하기</span><span data-ru>✅ Отправить заявку</span></button>
+          <button type="button" class="b-copy" id="smsBtn"><span data-ko>📩 문자로 보내기</span><span data-ru>📩 SMS</span></button>
           <button type="button" class="b-copy" id="copyBtn"><span data-ko>📋 메시지 복사</span><span data-ru>📋 Скопировать текст</span></button>
         </div>
         <div class="full msg" id="askMsg" role="status"></div>
@@ -315,6 +317,8 @@
     if(saved) setLang(saved);
     else if((navigator.language||'').toLowerCase().indexOf('ru')===0) setLang('ru');
   })();
+  // 텔레그램 중계 주소 (Cloudflare Worker). 비워두면 '문자로 보내기' 방식으로 동작합니다.
+  const TG_ENDPOINT='';
   {
     const f=document.getElementById('askForm'), m=document.getElementById('askMsg');
     const ru=()=>document.documentElement.lang==='ru';
@@ -325,9 +329,23 @@
       return ['[EMS 문의 / Заявка]','이름/Имя: '+v('f-name'),'연락처/Тел: '+v('f-tel'),'국가/Страна: '+v('f-country'),
         v('f-kg')?'무게/Вес: '+v('f-kg')+' kg':'',v('f-item')?'물품/Товар: '+v('f-item'):'','내용/Вопрос: '+v('f-text')].filter(Boolean).join('\n');
     };
-    f.addEventListener('submit',e=>{e.preventDefault();const t=build();if(!t)return;
-      location.href='sms:01080980074?body='+encodeURIComponent(t);
-      say('문자 앱이 열리면 내용을 확인하고 전송 버튼을 눌러주세요. 열리지 않으면 "메시지 복사"를 이용해 주세요.','Проверьте текст в приложении сообщений и нажмите «Отправить». Если оно не открылось — скопируйте текст.');});
+    const sms=t=>{location.href='sms:01080980074?body='+encodeURIComponent(t);
+      say('문자 앱이 열리면 내용을 확인하고 전송 버튼을 눌러주세요. 열리지 않으면 "메시지 복사"를 이용해 주세요.','Проверьте текст в приложении сообщений и нажмите «Отправить». Если оно не открылось — скопируйте текст.')};
+    const btn=document.getElementById('sendBtn'), smsBtn=document.getElementById('smsBtn');
+    if(!TG_ENDPOINT) smsBtn.style.display='none';
+    smsBtn.addEventListener('click',()=>{const t=build();if(t)sms(t)});
+    f.addEventListener('submit',async e=>{e.preventDefault();const t=build();if(!t)return;
+      if(!TG_ENDPOINT){sms(t);return}
+      btn.disabled=true;say('보내는 중…','Отправляем…');
+      try{
+        const r=await fetch(TG_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json'},
+          body:JSON.stringify({name:v('f-name'),tel:v('f-tel'),country:v('f-country'),kg:v('f-kg'),item:v('f-item'),text:v('f-text'),website:v('f-web'),lang:document.documentElement.lang})});
+        const j=await r.json().catch(()=>({}));
+        if(!r.ok||!j.ok) throw 0;
+        f.reset();say('접수되었습니다! 확인 후 연락드리겠습니다.','Заявка принята! Мы скоро свяжемся с вами.');
+      }catch(err){say('전송에 실패했습니다. "문자로 보내기"를 누르거나 010-8098-0074로 연락해 주세요.','Не удалось отправить. Нажмите «SMS» или позвоните: 010-8098-0074.',true)}
+      finally{btn.disabled=false}
+    });
     document.getElementById('copyBtn').addEventListener('click',async()=>{const t=build();if(!t)return;
       try{await navigator.clipboard.writeText(t);say('복사했습니다. 010-8098-0074로 붙여넣어 보내주세요.','Скопировано. Отправьте на 010-8098-0074.')}
       catch(e){say('복사가 안 됩니다. 010-8098-0074로 직접 연락해 주세요.','Не удалось скопировать. Позвоните: 010-8098-0074.',true)}});
